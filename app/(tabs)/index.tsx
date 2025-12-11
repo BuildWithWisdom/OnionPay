@@ -1,98 +1,86 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import TotalBalanceCard from '@/components/TotalBalanceCard';
+import Transactions from '@/components/Transactions';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
-export default function HomeScreen() {
+export default function Index() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.mainHeader}>
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.greeting}>Good Afternoon,</Text>
+            <Text style={styles.name}>Wisdom Dev</Text>
+          </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+          <View style={styles.iconContainer}>
+            <Ionicons name="notifications-outline" size={26} color={"white"}/>
+          </View>
+        </View>
+        <TotalBalanceCard />
+        <ScrollView style={styles.history} contentContainerStyle={{ paddingBottom: 20 }}>
+          <View style={styles.transactionHistoryContainer}>
+            <Text style={styles.transactionHistoryText}>Transaction History</Text>
+            <Text style={styles.seeAll}>see all</Text>
+          </View>
+
+          <Transactions />
+        </ScrollView>
+    </View>
   );
 }
-
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  transactionHistoryContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingBottom: 20,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  transactionHistoryText: {
+    fontFamily: "Inter_600SemiBold",
+    fontSize: 16,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  seeAll: {
+    fontFamily: "Inter_400Regular",
+    fontSize: 16,
   },
-});
+  mainHeader: {
+    flex: 1,
+    position: "relative",
+  },
+  header: {
+    height: 300,
+    backgroundColor: "#2F7E79",
+    borderBottomEndRadius: 20,
+    borderBottomStartRadius: 20,
+    paddingTop: 80,
+    paddingHorizontal: 15,
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  greeting: {
+    color: "white",
+    fontSize: 14,
+    fontFamily: "Inter_400Regular"
+  },
+  name: {
+    color: "white",
+    fontSize: 20,
+    fontFamily: "Inter_400Regular"
+  },
+
+  iconContainer: {
+    backgroundColor: "#3f8883ff",
+    height: 40,
+    width: 40,
+    alignItems: "center",
+    justifyContent: "center",
+    opacity: 0.8,
+    borderRadius: 6,
+  },
+
+  history: {
+    marginTop: 130,
+    paddingHorizontal: 20
+  },
+})
